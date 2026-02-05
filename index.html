@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>꿈트리 | 개발자 프로필</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: { 50:'#f3f0ff', 100:'#e9e0ff', 200:'#d4bfff', 300:'#b794f6', 400:'#9f6ef7', 500:'#7c3aed', 600:'#6d28d9', 700:'#5b21b6', 800:'#4c1d95', 900:'#3b0764' },
+            surface: '#f5f6fa',
+            sidebar: '#ffffff',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+</head>
+<body class="bg-surface text-gray-800 min-h-screen font-sans">
+  <div class="app-layout">
+
+    <!-- ===== 좌측 사이드바 ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">🌳</span>
+          <span class="logo-text">꿈트리<span class="logo-dot">.</span></span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="intro">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>소개</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="skills">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>기술스택</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="portfolio">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          <span>포트폴리오</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="contact">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>연락처</span>
+        </a>
+      </nav>
+
+      <!-- 하단 프로모 카드 -->
+      <div class="sidebar-promo">
+        <div class="promo-card">
+          <div class="promo-icon">✨</div>
+          <p class="promo-title">꿈을 향해</p>
+          <p class="promo-desc">항상 성장하는<br/>개발자가 되겠습니다</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== 메인 영역 ===== -->
+    <div class="main-wrap">
+
+      <!-- 상단 헤더 -->
+      <header class="top-header">
+        <button class="mobile-menu-btn" id="menuBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search..." class="search-input" />
+        </div>
+        <div class="header-right">
+          <button class="notif-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="profile-badge">
+            <div class="avatar">🌳</div>
+            <div class="profile-info">
+              <span class="profile-name">꿈트리</span>
+              <span class="profile-role">Developer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 메인 콘텐츠 -->
+      <main class="main-content">
+
+        <!-- ===== 소개 탭 ===== -->
+        <div class="tab-content active" id="tab-intro">
+          <!-- 스탯 카드 -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-icon bg-purple-100 text-purple-600">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">이름</span>
+                <span class="stat-value">꿈트리</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-blue-100 text-blue-600">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">역할</span>
+                <span class="stat-value">개발자</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-orange-100 text-orange-500">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">프로젝트</span>
+                <span class="stat-value">3<span class="stat-sub">개</span></span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-green-100 text-green-600">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">기술스택</span>
+                <span class="stat-value">4<span class="stat-sub">개</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 소개 트리 카드 -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2 class="card-title">About Me</h2>
+            </div>
+            <ul class="tree">
+              <li>
+                <div class="tree-node folder open" data-toggle>
+                  <span class="node-arrow"></span>
+                  <span class="icon folder-icon">📂</span>
+                  <span class="label">꿈트리</span>
+                </div>
+                <ul class="tree-children">
+                  <li>
+                    <div class="tree-node folder open" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon">📄</span>
+                      <span class="label">소개</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li>
+                        <div class="tree-node leaf">
+                          <span class="tree-value">"항상 꿈을 꾸는 개발자가 되었으면 하는 개발자 <strong>꿈트리</strong> 입니다"</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="tree-node folder open" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon">📄</span>
+                      <span class="label">역할</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li>
+                        <div class="tree-node leaf">
+                          <span class="tree-value">"개발자"</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== 기술스택 탭 ===== -->
+        <div class="tab-content" id="tab-skills">
+          <!-- 스킬 카드 상단 -->
+          <div class="stat-grid cols-4">
+            <div class="stat-card">
+              <div class="stat-icon bg-orange-100 text-orange-500">
+                <span class="text-lg font-bold">H</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">HTML</span>
+                <span class="stat-value">85%</span>
+                <span class="stat-change up">Frontend</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-blue-100 text-blue-500">
+                <span class="text-lg font-bold">C</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">CSS</span>
+                <span class="stat-value">75%</span>
+                <span class="stat-change up">Frontend</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-yellow-100 text-yellow-600">
+                <span class="text-lg font-bold">JS</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">JavaScript</span>
+                <span class="stat-value">70%</span>
+                <span class="stat-change up">Frontend</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-cyan-100 text-cyan-600">
+                <span class="text-lg font-bold">T</span>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Tailwind</span>
+                <span class="stat-value">65%</span>
+                <span class="stat-change neutral">도구</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 스킬 트리 -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2 class="card-title">Skills Overview</h2>
+            </div>
+            <ul class="tree">
+              <li>
+                <div class="tree-node folder open" data-toggle>
+                  <span class="node-arrow"></span>
+                  <span class="icon folder-icon">📂</span>
+                  <span class="label">기술스택</span>
+                </div>
+                <ul class="tree-children">
+                  <li>
+                    <div class="tree-node folder open" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon folder-icon">📂</span>
+                      <span class="label">Frontend</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li>
+                        <div class="tree-node folder" data-toggle>
+                          <span class="node-arrow"></span>
+                          <span class="icon">📄</span>
+                          <span class="label">HTML</span>
+                          <span class="skill-badge bg-orange-100 text-orange-600">85%</span>
+                        </div>
+                        <ul class="tree-children">
+                          <li><div class="tree-node leaf"><span class="tree-value"><span class="skill-bar"><span class="skill-fill" style="--w:85%" data-color="orange"></span></span></span></div></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <div class="tree-node folder" data-toggle>
+                          <span class="node-arrow"></span>
+                          <span class="icon">📄</span>
+                          <span class="label">CSS</span>
+                          <span class="skill-badge bg-blue-100 text-blue-600">75%</span>
+                        </div>
+                        <ul class="tree-children">
+                          <li><div class="tree-node leaf"><span class="tree-value"><span class="skill-bar"><span class="skill-fill" style="--w:75%" data-color="blue"></span></span></span></div></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <div class="tree-node folder" data-toggle>
+                          <span class="node-arrow"></span>
+                          <span class="icon">📄</span>
+                          <span class="label">JavaScript</span>
+                          <span class="skill-badge bg-yellow-100 text-yellow-700">70%</span>
+                        </div>
+                        <ul class="tree-children">
+                          <li><div class="tree-node leaf"><span class="tree-value"><span class="skill-bar"><span class="skill-fill" style="--w:70%" data-color="yellow"></span></span></span></div></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="tree-node folder open" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon folder-icon">📂</span>
+                      <span class="label">도구</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li>
+                        <div class="tree-node folder" data-toggle>
+                          <span class="node-arrow"></span>
+                          <span class="icon">📄</span>
+                          <span class="label">Tailwind CSS</span>
+                          <span class="skill-badge bg-cyan-100 text-cyan-700">65%</span>
+                        </div>
+                        <ul class="tree-children">
+                          <li><div class="tree-node leaf"><span class="tree-value"><span class="skill-bar"><span class="skill-fill" style="--w:65%" data-color="cyan"></span></span></span></div></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== 포트폴리오 탭 ===== -->
+        <div class="tab-content" id="tab-portfolio">
+          <div class="content-card">
+            <div class="card-header">
+              <h2 class="card-title">Projects</h2>
+              <button class="add-btn">+ Add New</button>
+            </div>
+
+            <!-- 테이블 형태 프로젝트 목록 -->
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>프로젝트</th>
+                    <th>설명</th>
+                    <th>기술</th>
+                    <th>상태</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="project-name">
+                        <span class="project-dot bg-purple-500"></span>
+                        프로필 웹사이트
+                      </div>
+                    </td>
+                    <td class="text-gray-500">트리 구조 UI의 개인 프로필 사이트</td>
+                    <td>
+                      <div class="tech-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JS</span>
+                      </div>
+                    </td>
+                    <td><span class="status-badge active">완료</span></td>
+                    <td><button class="more-btn">⋮</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="project-name">
+                        <span class="project-dot bg-blue-500"></span>
+                        프로젝트 2
+                      </div>
+                    </td>
+                    <td class="text-gray-500">곧 공개될 프로젝트입니다</td>
+                    <td><div class="tech-tags"><span class="tag muted">—</span></div></td>
+                    <td><span class="status-badge pending">준비 중</span></td>
+                    <td><button class="more-btn">⋮</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="project-name">
+                        <span class="project-dot bg-orange-400"></span>
+                        프로젝트 3
+                      </div>
+                    </td>
+                    <td class="text-gray-500">곧 공개될 프로젝트입니다</td>
+                    <td><div class="tech-tags"><span class="tag muted">—</span></div></td>
+                    <td><span class="status-badge pending">준비 중</span></td>
+                    <td><button class="more-btn">⋮</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 포트폴리오 트리 -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2 class="card-title">Project Tree</h2>
+            </div>
+            <ul class="tree">
+              <li>
+                <div class="tree-node folder open" data-toggle>
+                  <span class="node-arrow"></span>
+                  <span class="icon folder-icon">📂</span>
+                  <span class="label">프로젝트</span>
+                </div>
+                <ul class="tree-children">
+                  <li>
+                    <div class="tree-node folder" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon folder-icon">📂</span>
+                      <span class="label">프로필 웹사이트</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li><div class="tree-node leaf"><span class="icon">📄</span><span class="tree-value">설명: 트리 구조 UI의 개인 프로필 사이트</span></div></li>
+                      <li><div class="tree-node leaf"><span class="icon">📄</span><span class="tree-value">기술: HTML, CSS, JavaScript, Tailwind</span></div></li>
+                      <li><div class="tree-node leaf"><span class="icon">📄</span><span class="tree-value">링크: <a href="#" class="text-purple-500 hover:text-purple-700 underline">바로가기</a></span></div></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="tree-node folder" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon folder-icon">📂</span>
+                      <span class="label">프로젝트 2 — 준비 중</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li><div class="tree-node leaf"><span class="icon">📄</span><span class="tree-value">곧 공개될 프로젝트입니다</span></div></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="tree-node folder" data-toggle>
+                      <span class="node-arrow"></span>
+                      <span class="icon folder-icon">📂</span>
+                      <span class="label">프로젝트 3 — 준비 중</span>
+                    </div>
+                    <ul class="tree-children">
+                      <li><div class="tree-node leaf"><span class="icon">📄</span><span class="tree-value">곧 공개될 프로젝트입니다</span></div></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ===== 연락처 탭 ===== -->
+        <div class="tab-content" id="tab-contact">
+          <div class="contact-grid">
+            <!-- 연락처 정보 카드 -->
+            <div class="content-card">
+              <div class="card-header">
+                <h2 class="card-title">Contact Info</h2>
+              </div>
+              <ul class="tree">
+                <li>
+                  <div class="tree-node folder open" data-toggle>
+                    <span class="node-arrow"></span>
+                    <span class="icon folder-icon">📂</span>
+                    <span class="label">연락처</span>
+                  </div>
+                  <ul class="tree-children">
+                    <li>
+                      <div class="tree-node folder open" data-toggle>
+                        <span class="node-arrow"></span>
+                        <span class="icon">📄</span>
+                        <span class="label">전화번호</span>
+                      </div>
+                      <ul class="tree-children">
+                        <li>
+                          <div class="tree-node leaf">
+                            <span class="tree-value">010-1234-7895</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 메시지 폼 카드 -->
+            <div class="content-card">
+              <div class="card-header">
+                <h2 class="card-title">Send Message</h2>
+              </div>
+              <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                  <label class="form-label">이름</label>
+                  <input type="text" placeholder="이름을 입력하세요" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">이메일</label>
+                  <input type="email" placeholder="이메일을 입력하세요" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">메시지</label>
+                  <textarea placeholder="메시지를 입력하세요" rows="4" class="form-input" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">보내기</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- 모바일 오버레이 -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
